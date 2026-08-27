@@ -1,0 +1,3 @@
+# opsec-scrub config for sourcepulse (dogfood gate).
+# Test fixtures use example.com hostnames and synthetic timestamps only.
+exclude = ["tests/**"]

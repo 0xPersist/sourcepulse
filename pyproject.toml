@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sourcepulse"
+version = "0.1.0"
+description = "Platform-agnostic silent log source detection: learns each source's cadence and volume from your own logs and alerts when a feed goes quiet or drops off trend."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "0xPersist" }]
+keywords = ["security", "siem", "logging", "monitoring", "detection-engineering", "visibility", "soc"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Security",
+    "Topic :: System :: Logging",
+]
+# Zero runtime dependencies by design: nothing to supply-chain-audit.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+sourcepulse = "sourcepulse.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/0xPersist/sourcepulse"
+Issues = "https://github.com/0xPersist/sourcepulse/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
